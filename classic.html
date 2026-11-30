@@ -4359,7 +4359,7 @@ function goPrank(id){ const q=LV.pranks[id], t=standNear(q.x,q.z,0.7,q.obs); mov
 // 走到球棒、保力達 B 旁邊：先跳內心掙扎，選了「拿」才真的拿起來；選算了，要走開再回來才會再想一次
 const THINK={ bat:[['……一支球棒。','我真的要這麼幹嗎？拿起來，朝誰的頭狠狠地打下去……？'],['……球棒耶。','工地主任就在旁邊。我在想什麼？'],['……手好癢。','不行，打下去就不用上班了。（好像也不錯？）']],
   batOff:[['……辦公室怎麼會有球棒？','我真的要這麼幹嗎？朝誰的頭狠狠地打下去……？'],['……這支球棒是誰的？','施工圖還沒畫完。冷靜。']],
-  drink:[['……保力達 B 套伯朗。','上班真的可以喝酒嗎……？喝了會不會被琳姊開單？'],['……一瓶保力達 B。','工地前輩都這樣喝的吧？……吧？'],['……好想喝一口。','可是等一下要爬鷹架耶。']] };
+  drink:[['……保力達 B 套伯朗。','上班真的可以喝酒嗎……？喝了會不會被琳姊開單？'],['……一瓶保力達 B。','工地前輩都這樣喝的吧？……吧？'],['……這瓶保力達 B，好想喝一口。','可是等一下要爬鷹架耶。']] };
 const THINK_OPT={ bat:[['……拿起來（後果自負）','yes'],['算了，我是來上班的','no']], drink:[['……喝一口就好（後果自負）','yes'],['……先帶著（等一下請師父喝）','carry'],['下班再說','no']]};
 let thinkOff={};   // 想過一次（選算了）就先不再想，要走開 1.6 公尺以上才重新算
 function thinkPrank(id){ if(done||dlgOpen||failed||carry || (id==='bat' ? prank==='bat' : drinkHeld)) return; const th=pickOne(THINK[id==='bat' && L.office ? 'batOff' : id]), op=THINK_OPT[id]; thinkOff[id]=true;
@@ -4857,7 +4857,7 @@ function onClick(e){ if(dlgOpen){ advance(); return; } if(LV.animBusy) return; i
   if(LV.restList && !prank && !done && !LV.down){ const R=LV.restList.find(o=>{ let q=o; while(q && q!==LV.group) q=q.parent; if(!q || o.userData.down) return false;   /* 只認這一關裡的師傅（名單會留著上一關的人） */ const c=o.getWorldPosition(new THREE.Vector3()); c.y+=0.75; return ray.ray.distanceToPoint(c)<0.42; }); if(R){ const t=standNear(R.position.x,R.position.z,0.6); moveTo(t.x,t.z,null); LV.actors.you.goal={x:R.position.x, z:R.position.z}; return; } }   /* 點在休息區師傅身上＝走過去推他 */
   const fy=LV.down ? yardY() : L.gy; gplane.constant=-fy; if(ray.ray.intersectPlane(gplane,hitPt) && L.plant && !LV.down && !inWork(hitPt.x,hitPt.z,-0.4) && hitPt.z>0.85 && !done){ const A=OUT(); askOut({x:Math.min(A.x1,Math.max(A.x0,hitPt.x)), z:Math.min(A.z1,Math.max(A.z0,hitPt.z))}); return; }   /* 週五：點工作區外面＝問要不要出去 */
   if(ray.ray.intersectPlane(gplane,hitPt)){ const c=clampXZ(hitPt.x,hitPt.z); moveTo(c.x,c.z,null); ping.position.set(c.x,fy+0.02,c.z); ping.visible=true; pingLife=1; } }
-const keys={}; { const d=document.createElement('div'); d.id='verTag'; d.textContent='版本 1151130 15:11'; d.style.cssText='position:fixed;right:6px;bottom:4px;z-index:40;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:4px;pointer-events:none'; document.body.appendChild(d); }   /* 他 11-19：畫面上看得到是哪一版 */
+const keys={}; { const d=document.createElement('div'); d.id='verTag'; d.textContent='版本 1151130 15:16'; d.style.cssText='position:fixed;right:6px;bottom:4px;z-index:40;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:4px;pointer-events:none'; document.body.appendChild(d); }   /* 他 11-19：畫面上看得到是哪一版 */
 // 搖桿：手指按在圓裡拖，圓鈕跟著走；往哪推人就往哪走（跟鍵盤 WASD 一樣照鏡頭方向）
 const joy={x:0, y:0, on:false, id:null}; { const J=document.getElementById('joy'), K=document.getElementById('joyKnob'), R=44;
   const mv=e=>{ const b=J.getBoundingClientRect(), k=b.width/(J.offsetWidth||124),   /* k＝資訊框那一層被縮放的倍數（整頁被放大時才不是 1） */ cx=b.left+b.width/2, cy=b.top+b.height/2; let dx=(e.clientX-cx)/k, dy=(e.clientY-cy)/k; const m=Math.hypot(dx,dy); if(m>R){ dx*=R/m; dy*=R/m; }
