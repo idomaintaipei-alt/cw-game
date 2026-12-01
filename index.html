@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<script>/* 一推就更新：打開時看 version.txt，跟自己不一樣就重新整理一次 */ (function(){ var me="66935d126fca", k="cwVerTried"; if(!window.fetch) return; var c=window.AbortController?new AbortController():null; if(c) setTimeout(function(){c.abort();},4000); fetch("version.txt?t="+Date.now(),{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){return r.ok?r.text():"";}).then(function(v){ v=(v||"").trim(); if(!/^[0-9a-f]{12}$/.test(v)||v===me) return; try{ if(sessionStorage.getItem(k)===v) return; sessionStorage.setItem(k,v); }catch(e){ return; } var q=new URLSearchParams(location.search); q.set("v",v); location.replace(location.pathname+"?"+q.toString()+location.hash); }).catch(function(){}); })();</script>
+<script>/* 一推就更新：打開時看 version.txt，跟自己不一樣就重新整理一次 */ (function(){ var me="9db8b3e6a918", k="cwVerTried"; if(!window.fetch) return; var c=window.AbortController?new AbortController():null; if(c) setTimeout(function(){c.abort();},4000); fetch("version.txt?t="+Date.now(),{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){return r.ok?r.text():"";}).then(function(v){ v=(v||"").trim(); if(!/^[0-9a-f]{12}$/.test(v)||v===me) return; try{ if(sessionStorage.getItem(k)===v) return; sessionStorage.setItem(k,v); }catch(e){ return; } var q=new URLSearchParams(location.search); q.set("v",v); location.replace(location.pathname+"?"+q.toString()+location.hash); }).catch(function(){}); })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>外牆菜鳥的五天</title>
 <meta name="description" content="帷幕牆、三明治板組裝小遊戲。設計部菜鳥的第一週：一天在辦公室，四天在工地。內容純屬虛構，如有雷同，你也辛苦了。">
@@ -3609,7 +3609,7 @@ function stepActor(a,dt,t){ let moving=false; a.px0=a.x; a.pz0=a.z;
     const eL=u.armL.userData.elbow, eR=u.armR.userData.elbow; u.armR.rotation.x=u.armL.rotation.x = -1.35-1.0*e*(1-h); u.armR.rotation.z=-0.1; u.armL.rotation.z=0.5; eL.rotation.x=eR.rotation.x = -1.2*e*(1-h);   // 蓄力：球棒舉到肩後
     a.g.rotation.y = a.face - 1.6*e*(1-h) + 1.9*h + 0.3*fo; a.g.rotation.x = 0.12*e*(1-h) - 0.2*h*(1-fo*0.6); u.legL.rotation.x = -0.5*h; u.legR.rotation.x = 0.3*h;   // 轉身、前傾、跨步
     if(h>0 && !sw2.lunge){ sw2.lunge=true; const tg=sw2.target, d=Math.hypot(tg.x-a.x,tg.z-a.z)||1, nx=a.x+(tg.x-a.x)/d*0.25, nz=a.z+(tg.z-a.z)/d*0.25; if(!(LV.down && a.who==='you' && occBlocked(nx,nz,-0.02))){ a.x=nx; a.z=nz; } }   /* 揮棒往前跨一步；會跨進擋路格子就不跨（不然揮完卡住不能動） */
-    if(h>=1 && !sw2.hit){ sw2.hit=true; const tg=sw2.target, d=Math.hypot(tg.x-a.x,tg.z-a.z)||1; if(sw2.miss){ bubble(a.who,'咻——（揮空了）',true); } else if(sw2.block){ batBlock(sw2.block); } else { if(tg.smash) smashHit(tg.smash); else { if(sw2.id==='bat'){ if(L.office && !tg.deck){ if(!deskFly(tg,(tg.x-a.x)/d,(tg.z-a.z)/d)) knockDown(tg,(tg.x-a.x)/d,(tg.z-a.z)/d); } else batSit(tg,(tg.x-a.x)/d,(tg.z-a.z)/d); } else knockDown(tg,(tg.x-a.x)/d,(tg.z-a.z)/d); bubble(tg.who,'啊！！',true); } camShake=0.4; thud(); bubble(a.who,'鏘——！',true); } }   /* 11-20：揮空、被擋、打到（跌坐） */   // 打到：對方被打退、畫面震、撞擊聲
+    if(h>=1 && !sw2.hit){ sw2.hit=true; const tg=sw2.target, d=Math.hypot(tg.x-a.x,tg.z-a.z)||1; if(sw2.miss){ bubble(a.who,'咻——（揮空了）',true); } else if(sw2.block){ batBlock(sw2.block); } else { if(tg.smash) smashHit(tg.smash); else { if(sw2.id==='bat'){ if(!(L.office && !tg.deck && deskFly(tg,(tg.x-a.x)/d,(tg.z-a.z)/d))) knockDown(tg,(tg.x-a.x)/d,(tg.z-a.z)/d); }   /* 12-01 他：週一～週五被擊倒都一樣誇張（飛出去躺平） */ else knockDown(tg,(tg.x-a.x)/d,(tg.z-a.z)/d); bubble(tg.who,'啊！！',true); } camShake=0.4; thud(); bubble(a.who,'鏘——！',true); } }   /* 11-20：揮空、被擋、打到（跌坐） */   // 打到：對方被打退、畫面震、撞擊聲
     if(sw2.t>1.15){ a.g.rotation.x=0; a.swing=null; sw2.done(); } }
   if(a.knock){ const k=a.knock; k.t+=dt; const q=Math.min(1,k.t/0.6), e=1-Math.pow(1-q,2), bo=q>=1 ? Math.sin(Math.min(1,(k.t-0.6)/0.25)*Math.PI)*0.1 : 0;   // 被球棒打飛：往後飛 2 公尺、空中往後倒、落地躺平再彈一下
     { const eh = k.top!==undefined ? (()=>{ const r=Math.max(0,Math.min(1,(q-0.2)/0.8)); return 1-Math.pow(1-r,2); })() : e; a.x=k.x0+(k.x1-k.x0)*eh; a.z=k.z0+(k.z1-k.z0)*eh; }   /* 12-01：上桌的先往上、再往前（腳不從桌板底下穿上去） */ a.g.position.set(a.x, (k.top!==undefined ? (()=>{ const f0=gyAt(k.x0,k.z0), s=Math.min(1,q/0.35); return f0+(k.top-f0)*s*s*(3-2*s); })() : (LV.deckG && a.deck ? deckY(a.x) : gyAt(a.x,a.z)))+Math.sin(q*Math.PI)*(k.top!==undefined ? 1.1 : 0.9)+(k.top!==undefined ? 0.165 : 0.104)*Math.min(1,q*1.5)+bo, a.z); a.face=k.face; a.g.rotation.y=k.face; a.g.rotation.x=-1.45*Math.min(1,q*1.4); a.g.rotation.z=0;   /* 躺下：頭稍微抬一點，頭、身體、腳都貼地（他 11-16：不能破圖） */   /* 方向用挑好的那個（不然會被「轉頭看你」蓋掉） */
@@ -3627,7 +3627,8 @@ function stepActor(a,dt,t){ let moving=false; a.px0=a.x; a.pz0=a.z;
   if(u.fx) for(const f of u.fx) f(t); }
 // 被球棒打到：安全帽（連皇冠、燈圈）、眼鏡、墨鏡、光圈、板夾從身上拆下來各自噴飛；卡通昏迷（頭上星星繞、蚊香眼，不流血）；坐著的人椅子留下來滑開轉圈，人從座位上飛出去
 function knockFly(t,ux,uz){ const g=t.g, u=g.userData, k=t.knock, sets={}; g.updateMatrixWorld(true);
-  g.traverse(o=>{ if(o.userData.fly) (sets[o.userData.fly]=sets[o.userData.fly]||[]).push(o); }); if(u.clip) sets.clip=[u.clip];
+  g.traverse(o=>{ if(o.userData.fly && !(o.isMesh && o.userData.carOn)) (sets[o.userData.fly]=sets[o.userData.fly]||[]).push(o); });   /* 安全帽底下的頭髮不跟著帽子飛 */ if(u.clip) sets.clip=[u.clip];
+  if(sets.helmet) g.traverse(o=>{ if(o.isMesh && o.userData.carOn) o.visible=true; });   /* 12-01 他：安全帽飛掉，頭髮要露出來（原本變禿頭） */
   k.parts=[]; Object.entries(sets).forEach(([key,list])=>{ const pv=new THREE.Group(), c=new THREE.Vector3(); list.forEach(o=>c.add(o.getWorldPosition(new THREE.Vector3()))); c.divideScalar(list.length);
     pv.position.copy(c); LV.group.add(pv); pv.updateMatrixWorld(true); list.forEach(o=>pv.attach(o));   // 同一樣東西的零件包成一組一起飛（安全帽有帽殼、肋、帽簷、貼紙）
     const sp=key==='helmet'?2.0:1.2+Math.random()*0.8, lat=(Math.random()-0.5)*1.6;
@@ -3654,6 +3655,16 @@ function spiralMat(){ if(_spiral) return _spiral; const c=document.createElement
   g.strokeStyle='#1b1e24'; g.lineWidth=4; g.beginPath(); for(let t=0;t<=Math.PI*6;t+=0.1){ const r=2+t*1.55, x=32+Math.cos(t)*r, y=32+Math.sin(t)*r; if(t===0) g.moveTo(x,y); else g.lineTo(x,y); } g.stroke();
   g.lineWidth=2.5; g.beginPath(); g.arc(32,32,30,0,Math.PI*2); g.stroke(); return _spiral=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c), side:THREE.DoubleSide}); }
 function starGeo(){ if(_star) return _star; const sh=new THREE.Shape(); for(let i=0;i<10;i++){ const a=i/10*Math.PI*2-Math.PI/2, r=i%2?0.026:0.062; const x=Math.cos(a)*r, y=-Math.sin(a)*r; if(i) sh.lineTo(x,y); else sh.moveTo(x,y); } sh.closePath(); return _star=new THREE.ShapeGeometry(sh); }
+function flyNear(x,z,y0,ign){ const near=new THREE.Box3(new THREE.Vector3(x-4.6,y0-0.6,z-4.6), new THREE.Vector3(x+4.6,y0+2.2,z+4.6)), bb=new THREE.Box3(), sz=new THREE.Vector3(), small=[], top=[];   /* 12-01：飛出去躺平的落點檢查（附近的東西） */
+  LV.group.updateMatrixWorld(true); LV.group.children.forEach(o=>{ if(!o.visible || ign.has(o) || o.userData.blob || o.isSprite) return; bb.setFromObject(o); if(bb.isEmpty() || !bb.intersectsBox(near)) return; top.push(o); });
+  top.forEach(t=>t.traverse(m=>{ if(!m.isMesh || m.userData.blob) return; for(let q=m;q && q!==LV.group;q=q.parent) if(!q.visible) return; const m0=Array.isArray(m.material)?m.material[0]:m.material; if(m0 && m0.transparent && m0.opacity<0.6) return; bb.setFromObject(m); if(!bb.intersectsBox(near)) return; bb.getSize(sz); if(Math.max(sz.x,sz.y,sz.z)>6) return; small.push(bb.clone()); }));
+  return {small, top}; }
+function flyScore(N,x0,y0,z0,fx,fz,hx,hz){ const R=LV._flyRay||(LV._flyRay=new THREE.Raycaster()); R.camera=camera; let n=0;   /* 分數越低越好：0＝躺得下、飛得過去、底下有地板 */
+  const body=new THREE.Box3(new THREE.Vector3(Math.min(fx,hx)-0.28, y0+0.08, Math.min(fz,hz)-0.28), new THREE.Vector3(Math.max(fx,hx)+0.28, y0+0.45, Math.max(fz,hz)+0.28)); n+=N.small.filter(b=>b.intersectsBox(body)).length;   // ① 躺下的範圍壓到小東西
+  const hit=(o,dir,far)=>{ R.set(o,dir); R.near=0; R.far=far; return R.intersectObjects(N.top,true).find(h=>{ if(h.object.isSprite || h.object.userData.blob) return false; for(let q=h.object;q && q!==LV.group;q=q.parent) if(!q.visible) return false; return true; }); };
+  for(const hy of [0.35,0.9]){ const o=new THREE.Vector3(x0,y0+hy,z0), dir=new THREE.Vector3(hx,y0+0.3,hz).sub(o), L=dir.length(); if(L<0.01) continue; dir.normalize(); if(hit(o,dir,L+0.15)) n+=5; }   // ② 飛過去的路上撞到牆、欄杆
+  for(const [x,z] of [[fx,fz],[(fx+hx)/2,(fz+hz)/2],[hx,hz]]){ const h=hit(new THREE.Vector3(x,y0+0.7,z), new THREE.Vector3(0,-1,0), 1.2); if(!h || h.point.y<y0-0.16) n+=5; }   // ③ 腳、身體、頭底下都要有地板（底下是空的、會掉下去才扣；比地板高的椅子、地毯交給 ①，桌子底下另有檢查）
+  return n; }
 function knockDown(t,dx,dz){ t.dest=null; t.onArrive=null; t.wob=0;
   if(LV.deckG && t.deck){ const D=LV.deckG, lo = t.deck==='deck' ? D.sx0+0.3 : D.x1, hi = t.deck==='deck' ? D.xmax : D.sx0, s0=dx>=0?1:-1; let best=null;   /* 在二樓走廊、樓梯上被打：沿走廊方向飛、躺在走廊上（走廊才 1.1 公尺寬） */
     const xs=D.npc.map(n=>n.x).concat(Object.values(LV.actors).filter(o=>o!==t && o.deck && o.g.visible).map(o=>o.x)), clear=(x0,x1)=>!xs.some(x=>x>Math.min(x0,x1)-0.35 && x<Math.max(x0,x1)+0.35);   // 飛過去、躺下去的範圍裡沒有人（講電話的、打你的）
@@ -3661,15 +3672,16 @@ function knockDown(t,dx,dz){ t.dest=null; t.onArrive=null; t.wob=0;
     if(!best){ const zs=D.fz+0.112, ppl=D.npc.map(n=>({x:n.x,z:n.z})).concat(Object.values(LV.actors).filter(o=>o!==t && o.deck && o.g.visible).map(o=>({x:o.x,z:o.z}))), xw=[0,0.25,-0.25,0.5,-0.5].map(d=>t.x+s0*d).find(x=>x>=lo && x<=hi && ppl.every(o=>Math.hypot(x-o.x,zs-o.z)>=0.5));   /* 兩邊都沒地方躺：撞上牆、靠牆坐倒（腳伸向欄杆） */
       t.knock={t:0, x0:t.x, z0:t.z, x1:xw!==undefined?xw:t.x, z1:zs, face:0, sit:true}; t.face=0; t.g.rotation.order='YXZ'; knockFly(t,s0,0); return; }
     t.knock={t:0, x0:t.x, z0:t.z, x1:best.x, z1:D.sz, face:Math.atan2(-best.ux,0)}; t.face=t.knock.face; t.g.rotation.order='YXZ'; knockFly(t,best.ux,0); return; } const gy=gyAt(t.x,t.z), skip=new Set(), solid=[]; Object.values(LV.actors).forEach(a=>a.g.traverse(o=>skip.add(o))); LV.group.updateMatrixWorld(true);
-  LV.group.traverse(o=>{ if(!o.isMesh || skip.has(o) || o.userData.blob || o.userData.cloth) return; const m0=Array.isArray(o.material)?o.material[0]:o.material; if(m0.transparent) return; for(let q=o;q;q=q.parent) if(!q.visible || (q.userData && q.userData.crew)) return; solid.push(new THREE.Box3().setFromObject(o)); });   // 場景裡不透明的東西
-  const hits=(fx,fz,ux,uz)=>{ const hx=fx+ux*1.75, hz=fz+uz*1.75, a=clampXZ(fx,fz,t), b=clampXZ(hx,hz,{x:fx,z:fz}); if(Math.hypot(a.x-fx,a.z-fz)>0.01 || Math.hypot(b.x-hx,b.z-hz)>0.01) return 1e9;   // 腳和頭都要在能站的範圍裡（不躺進牆）
+  LV.group.traverse(o=>{ if(!o.isMesh || skip.has(o) || o.userData.blob || o.userData.cloth) return; const m0=Array.isArray(o.material)?o.material[0]:o.material; if(m0.transparent) return; for(let q=o;q;q=q.parent) if(!q.visible || (q.userData && q.userData.crew)) return; { const sb=new THREE.Box3().setFromObject(o), sz=sb.getSize(new THREE.Vector3()); if(Math.max(sz.x,sz.y,sz.z)<=6) solid.push(sb); } });   // 場景裡不透明的東西
+  const FN=flyNear(t.x,t.z,gy,new Set(Object.values(LV.actors).map(a=>a.g))), hits=(fx,fz,ux,uz)=>{ const hx=fx+ux*1.75, hz=fz+uz*1.75, a=clampXZ(fx,fz,t), b=clampXZ(hx,hz,{x:fx,z:fz}); if(Math.hypot(a.x-fx,a.z-fz)>0.01 || Math.hypot(b.x-hx,b.z-hz)>0.01) return 1e9;   // 腳和頭都要在能站的範圍裡（不躺進牆）
     const body=new THREE.Box3(new THREE.Vector3(Math.min(fx,hx)-0.3, gy+0.08, Math.min(fz,hz)-0.3), new THREE.Vector3(Math.max(fx,hx)+0.3, gy+0.45, Math.max(fz,hz)+0.3)); let n=solid.filter(bb=>bb.intersectsBox(body)).length; if(L.office){ const DK=officeDesks(), inD=(x,z,m)=>DK.some(D=>x>D.x0-m && x<D.x1+m && z>D.z0-m && z<D.z1+m);   /* 12-01 他：飛地上的人穿模到桌子底下 */
       for(let i=0;i<=8;i++){ const s=i/8, x=fx+(hx-fx)*s, z=fz+(hz-fz)*s; if(inD(x,z,0.32)) n+=3; }   // 躺下的身體（腳到頭）碰到桌子
       for(let i=1;i<=10;i++){ const q=i/10, x=t.x+(fx-t.x)*q, z=t.z+(fz-t.z)*q; if(Math.sin(q*Math.PI)*0.9+0.1<0.95 && inD(x,z,0.25)) n+=3; } }   // 飛過去的路上：拋物線高度低於桌面又在桌子上方
-    return n; };   // 躺下的範圍壓到幾個東西
+    n+=flyScore(FN,t.x,gy,t.z,fx,fz,hx,hz); return n; };   /* 12-01：牆、欄杆、地板邊 */   // 躺下的範圍壓到幾個東西
   let best=null;
   for(let i=0;i<16;i++){ const ang=(i%2?1:-1)*Math.ceil(i/2)*Math.PI/8, c=Math.cos(ang), sn=Math.sin(ang), vx=dx*c-dz*sn, vz=dx*sn+dz*c;   // 先試正後方，再往左右越偏越多，一圈 16 個方向
     for(const d of [2.2,1.8,1.4,1.0,0.7,0.4]){ const fx=t.x+vx*d, fz=t.z+vz*d, h=hits(fx,fz,vx,vz); if(h<1e9 && (!best || h<best.h)) best={h, x:fx, z:fz, ux:vx, uz:vz}; if(h===0) break; } if(best && best.h===0) break; }   // 飛得越遠越好；躺不下就近一點、偏一點；真的沒有空位就挑壓到最少的
+  if(!best || best.h>0){ batSit(t,dx,dz); return; }   /* 12-01：附近沒有躺得下的地方 → 原地跌坐，不硬塞進東西裡 */
   const end = best ? {x:best.x, z:best.z} : clampXZ(t.x+dx*0.4, t.z+dz*0.4, t), ux = best ? best.ux : dx, uz = best ? best.uz : dz;
   t.knock={t:0, x0:t.x, z0:t.z, x1:end.x, z1:end.z, face:Math.atan2(-ux,-uz)}; t.face=t.knock.face; t.g.rotation.order='YXZ'; knockFly(t,ux,uz); }   // 面向打他的人，往反方向飛；躺下的時候頭朝飛出去的方向
 function drawFace(cv, who, mood){ const c=CAST[who], g=cv.getContext('2d'), W=cv.width, s=W/192, hex=n=>'#'+n.toString(16).padStart(6,'0'), off=!!(L && L.office) && cv.id!=='lkFace';
@@ -4039,7 +4051,7 @@ function nearSmash(){ if(!LV.smash && L && L.indoor && LV.smashRects && LV.smash
 function smashSwing(s){ const me=LV.actors.you; if(me.swing) return; me.dest=null; me.onArrive=null; LV.rideArm=false;   /* 剛揮完棒（例如打電梯裡的師傅）不自動跳電梯對話 */ const ex=Math.max(s.x-s.hx,Math.min(s.x+s.hx,me.x)), ez=Math.max(s.z-s.hz,Math.min(s.z+s.hz,me.z)); me.face=Math.atan2(ex-me.x,ez-me.z);
   me.swing={t:0, id:'bat', target:{x:ex, z:ez, smash:s}, done:()=>smashDone(s)}; }
 function smashHit(s){ const o=s.o; if(o && !s.deck && s.kind!=='person'){   /* 走廊上的人不抖（抖完會把人放回原位，跪倒往前挪的位置被拉回去；他 11-17） */ const x0=o.position.x, z0=o.position.z; let k=0; const f=dt=>{ k+=dt; const e=Math.max(0,1-k/0.5); o.position.x=x0+Math.sin(k*70)*0.05*e; o.position.z=z0+Math.cos(k*61)*0.04*e; if(k>0.5){ o.position.x=x0; o.position.z=z0; LV.fx.splice(LV.fx.indexOf(f),1); } }; LV.fx.push(f); }   // 被砸到的東西抖一下
-  if(s.kind==='person' && o){ if(prank==='bat' && !s.deck) crewSit(s); else crewKnock(s); } }   /* 11-20：球棒打到師傅＝跌坐（走廊上的照舊跪倒） */   // 工人被打飛：跟同事一樣噴裝、流血
+  if(s.kind==='person' && o){ crewKnock(s); }   /* 12-01 他：師傅也一樣飛出去躺平 */ }   /* 11-20：球棒打到師傅＝跌坐（走廊上的照舊跪倒） */   // 工人被打飛：跟同事一樣噴裝、流血
 // 外面的師父被球棒打到：往後飛出去倒地（找沒東西擋的地方），安全帽、眼鏡、板夾噴飛，星星、蚊香眼（借用同事被打飛的那一套）
 function bubble2(o,t){ const sp=label(t,'#7f1d1d',0,2.45,0,0.22); o.add(sp); setTimeout(()=>{ if(sp.parent) sp.parent.remove(sp); }, 1800); }   // 背景工人頭上冒一句話
 function crewKnock(s){ const o=s.o, me=LV.actors.you, u=o.userData; if(u.ko) return; u.ko=true; u.down=true; if(o.parent!==LV.group){ LV.group.updateMatrixWorld(true); LV.group.attach(o); }   /* 站在電梯車廂裡的人：先拿出來，位置照舊 */
@@ -4052,11 +4064,16 @@ function crewKnock(s){ const o=s.o, me=LV.actors.you, u=o.userData; if(u.ko) ret
         o2.position.x+=dx/(d||1)*st; o2.position.z+=dz/(d||1)*st; const sw=Math.sin(t2*8)*0.5; u2.legL.rotation.x=sw; u2.legR.rotation.x=-sw; n2.x=o2.position.x; n2.z=o2.position.z;   // 走路；走廊碰撞跟著移
         if(d<0.02){ u2.legL.rotation.x=u2.legR.rotation.x=0; w2.ry=Math.atan2(x0-0.6-o2.position.x, D.lane-o2.position.z); LV.fx.splice(LV.fx.indexOf(f2),1); } }; LV.fx.push(f2); } }   // 到了：轉頭看你
     return; } let dx=o.position.x-me.x, dz=o.position.z-me.z; const d=Math.hypot(dx,dz)||1; dx/=d; dz/=d;
-  let L1=0.3; for(const dd of [1.8,1.4,1.0,0.7]){ const x=o.position.x+dx*dd, z=o.position.z+dz*dd; if(!LV.occ || !occBlocked(x+dx*1.6,z+dz*1.6,-0.1)){ L1=dd; break; } }   // 躺下的頭那一端也要有空位
+  { o.updateMatrixWorld(true); let lo=9; o.traverse(m=>{ if(m.isMesh && m.visible && !m.userData.blob) lo=Math.min(lo,new THREE.Box3().setFromObject(m).min.y); }); u.footY = lo<9 ? lo : gyAt(o.position.x,o.position.z); }   /* 12-01：腳底高度（站在樓梯、樓上的師傅不掉到一樓） */
+  let L1=0.3; { const ign=new Set(Object.values(LV.actors).map(a=>a.g)); ign.add(o); const X=o.position.x, Z=o.position.z, y0=o.userData.footY, N=flyNear(X,Z,y0,ign); let best=null;   /* 12-01：師傅飛出去也挑躺得下的地方（原本只看正後方的擋路格，在樓上沒有擋路格） */
+    for(let i=0;i<16;i++){ const ang=(i%2?1:-1)*Math.ceil(i/2)*Math.PI/8, c=Math.cos(ang), sn=Math.sin(ang), vx=dx*c-dz*sn, vz=dx*sn+dz*c;
+      for(const dd of [1.8,1.4,1.0,0.7,0.4]){ const fx=X+vx*dd, fz=Z+vz*dd, h=flyScore(N,X,y0,Z,fx,fz,fx+vx*1.85,fz+vz*1.85)+(LV.occ && occBlocked(fx+vx*1.6,fz+vz*1.6,-0.1) ? 3 : 0); if(!best || h<best.h) best={h, d:dd, ux:vx, uz:vz}; if(h===0) break; } if(best && best.h===0) break; }
+    if(!best || best.h>0 || !isFinite(best.ux) || !isFinite(best.uz)){ u.ko=false; crewSit(s); return; }   /* 12-01：附近沒有躺得下的地方 → 原地跌坐 */
+    L1=best.d; dx=best.ux; dz=best.uz; }   // 躺下的頭那一端也要有空位
   const face=Math.atan2(-dx,-dz), pa={g:o, x:o.position.x, z:o.position.z, knock:{t:0, x0:o.position.x, z0:o.position.z, x1:o.position.x+dx*L1, z1:o.position.z+dz*L1, face}}, k=pa.knock; o.rotation.order='YXZ';
   knockFly(pa,dx,dz);
-  const f=dt=>{ k.t+=dt; const q=Math.min(1,k.t/0.6), e=1-Math.pow(1-q,2), bo=q>=1 ? Math.sin(Math.min(1,(k.t-0.6)/0.25)*Math.PI)*0.1 : 0, x=k.x0+(k.x1-k.x0)*e, z=k.z0+(k.z1-k.z0)*e; pa.x=x; pa.z=z;
-    o.position.set(x, gyAt(x,z)+Math.sin(q*Math.PI)*0.9+0.17*Math.min(1,q*1.5)+bo, z); o.rotation.y=face; o.rotation.x=-Math.PI/2*Math.min(1,q*1.4); o.rotation.z=0;
+  const f=dt=>{ k.t+=dt; const q=Math.min(1,k.t/0.6), e=1-Math.pow(1-q,2), bo=q>=1 ? Math.sin(Math.min(1,(k.t-0.6)/0.25)*Math.PI)*0.1 : 0; let x=k.x0+(k.x1-k.x0)*e, z=k.z0+(k.z1-k.z0)*e; if(!isFinite(x) || !isFinite(z)){ x=k.x0; z=k.z0; }   /* 12-01：算壞了就留在原地（不讓整個人消失） */ pa.x=x; pa.z=z;
+    o.position.set(x, u.footY+Math.sin(q*Math.PI)*0.9+0.17*Math.min(1,q*1.5)+bo, z); o.rotation.y=face; o.rotation.x=-Math.PI/2*Math.min(1,q*1.4); o.rotation.z=0;
     u.armL.rotation.x=u.armR.rotation.x=0; u.armL.rotation.z=1.3; u.armR.rotation.z=-1.3; u.legL.rotation.x=0.35; u.legR.rotation.x=-0.2; [u.legL,u.legR].forEach(l=>{ if(l.userData.knee) l.userData.knee.rotation.x=0; if(l.userData.ankle) l.userData.ankle.rotation.x=0; });
     knockParts(pa,k,dt); };
   LV.fx.push(f); }
@@ -4431,10 +4448,11 @@ function officeDesks(){ if(LV._desks && LV._desks.id===L.id) return LV._desks.li
   LV.group.children.forEach(o=>{ if(!o.isMesh || !o.visible) return; b.setFromObject(o); const sx=b.max.x-b.min.x, sz=b.max.z-b.min.z, sy=b.max.y-b.min.y; if(sy<0.09 && sx>1.2 && sz>1.2 && b.max.y-fl>0.6 && b.max.y-fl<0.9) out.push({o, x0:b.min.x, x1:b.max.x, z0:b.min.z, z1:b.max.z, top:b.max.y, az:sz>=sx}); });
   LV._desks={id:L.id, list:out}; return out; }
 function deskFloor(x,z,y){ for(const D of officeDesks()) if(x>D.x0 && x<D.x1 && z>D.z0 && z<D.z1 && y>D.top-0.12) return D.top; return gyAt(x,z); }   /* 掉下來的東西：落在桌面範圍、又還在桌面上方 → 停在桌面上 */
-function deskFly(t,dx,dz){ const DK=officeDesks(); let best=null;   /* 12-01 他：週一打飛人要戲劇化 → 飛到桌子上 */
+function deskFly(t,dx,dz){ const DK=officeDesks(); let best=null; const g0=gyAt(t.x,t.z), FN=flyNear(t.x,t.z,g0,new Set(Object.values(LV.actors).map(a=>a.g))), R=LV._flyRay||(LV._flyRay=new THREE.Raycaster()); R.camera=camera;
+  const pathHit=(P,top)=>{ const o=new THREE.Vector3(t.x,g0+1.3,t.z), dir=new THREE.Vector3(P.x,top+0.6,P.z).sub(o), L=dir.length(); if(L<1.3) return false; dir.normalize(); R.set(o,dir); R.near=0.3; R.far=L-1.2; return !!R.intersectObjects(FN.top,true).find(h=>{ if(h.object.isSprite || h.object.userData.blob) return false; for(let q=h.object;q && q!==LV.group;q=q.parent) if(!q.visible) return false; return true; }); };   /* 12-01：飛過去的路上不能穿牆、穿玻璃隔間 */   /* 12-01 他：週一打飛人要戲劇化 → 飛到桌子上 */
   for(const D of DK){ const w=D.az ? D.x1-D.x0 : D.z1-D.z0, ln=D.az ? D.z1-D.z0 : D.x1-D.x0; if(ln<2.2) continue;
     for(const s of [-1,1]){ if(D.taken && D.taken[s]) continue;   /* 這半張桌子已經躺了人 */ const c=(D.az ? D.x0+D.x1 : D.z0+D.z1)/2+s*w/4, lo=(D.az ? D.z0 : D.x0)+1.12, hi=(D.az ? D.z1 : D.x1)-1.12, a=Math.max(lo,Math.min(hi, D.az ? t.z : t.x)), P = D.az ? {x:c, z:a} : {x:a, z:c};
-      const vx=P.x-t.x, vz=P.z-t.z, d=Math.hypot(vx,vz); if(d<0.3 || d>3.2) continue; const dot=(vx*dx+vz*dz)/d; if(dot<0.35) continue;   // 要在被打的方向前面（往後飛不會飛到背後的桌子）
+      const vx=P.x-t.x, vz=P.z-t.z, d=Math.hypot(vx,vz); if(d<0.3 || d>6) continue; const dot=(vx*dx+vz*dz)/d; if(dot<0) continue; if(pathHit(P,D.top)) continue;   // 要在被打的方向前面（往後飛不會飛到背後的桌子）
       const sc=d-dot*1.5; if(!best || sc<best.sc) best={sc, P, D, c, w, s}; } }
   if(!best) return false;
   (best.D.taken=best.D.taken||{})[best.s]=true;   // 實測：兩個人會躺到同一半張桌子、疊在一起 → 占位
@@ -4907,7 +4925,7 @@ function onClick(e){ if(dlgOpen){ advance(); return; } if(LV.animBusy) return; i
   if(LV.restList && !prank && !done && !LV.down){ const R=LV.restList.find(o=>{ let q=o; while(q && q!==LV.group) q=q.parent; if(!q || o.userData.down) return false;   /* 只認這一關裡的師傅（名單會留著上一關的人） */ const c=o.getWorldPosition(new THREE.Vector3()); c.y+=0.75; return ray.ray.distanceToPoint(c)<0.42; }); if(R){ const t=standNear(R.position.x,R.position.z,0.6); moveTo(t.x,t.z,null); LV.actors.you.goal={x:R.position.x, z:R.position.z}; return; } }   /* 點在休息區師傅身上＝走過去推他 */
   const fy=LV.down ? yardY() : L.gy; gplane.constant=-fy; if(ray.ray.intersectPlane(gplane,hitPt) && L.plant && !LV.down && !inWork(hitPt.x,hitPt.z,-0.4) && hitPt.z>0.85 && !done){ const A=OUT(); askOut({x:Math.min(A.x1,Math.max(A.x0,hitPt.x)), z:Math.min(A.z1,Math.max(A.z0,hitPt.z))}); return; }   /* 週五：點工作區外面＝問要不要出去 */
   if(ray.ray.intersectPlane(gplane,hitPt)){ const c=clampXZ(hitPt.x,hitPt.z); moveTo(c.x,c.z,null); ping.position.set(c.x,fy+0.02,c.z); ping.visible=true; pingLife=1; } }
-const keys={}; { const d=document.createElement('div'); d.id='verTag'; d.textContent='版本 1151201 14:41'; d.style.cssText='position:fixed;right:6px;bottom:4px;z-index:40;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:4px;pointer-events:none'; document.body.appendChild(d); }   /* 他 11-19：畫面上看得到是哪一版 */
+const keys={}; { const d=document.createElement('div'); d.id='verTag'; d.textContent='版本 1151201 15:00'; d.style.cssText='position:fixed;right:6px;bottom:4px;z-index:40;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:4px;pointer-events:none'; document.body.appendChild(d); }   /* 他 11-19：畫面上看得到是哪一版 */
 // 搖桿：手指按在圓裡拖，圓鈕跟著走；往哪推人就往哪走（跟鍵盤 WASD 一樣照鏡頭方向）
 const joy={x:0, y:0, on:false, id:null}; { const J=document.getElementById('joy'), K=document.getElementById('joyKnob'), R=44;
   const mv=e=>{ const b=J.getBoundingClientRect(), k=b.width/(J.offsetWidth||124),   /* k＝資訊框那一層被縮放的倍數（整頁被放大時才不是 1） */ cx=b.left+b.width/2, cy=b.top+b.height/2; let dx=(e.clientX-cx)/k, dy=(e.clientY-cy)/k; const m=Math.hypot(dx,dy); if(m>R){ dx*=R/m; dy*=R/m; }
